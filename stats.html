@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Analytics</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 350px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .stat {
+            margin: 10px 0;
+            padding: 10px;
+            background: #f1f1f1;
+            border-radius: 8px;
+        }
+
+        a {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>📊 QR Analytics</h2>
+
+    <div class="stat">
+        <strong>Total Scans:</strong> {{ total }}
+    </div>
+
+    <h3>Device Breakdown</h3>
+
+    {% for d in devices %}
+        <div class="stat">
+            {{ d[0] }} : {{ d[1] }}
+        </div>
+    {% endfor %}
+
+    <a href="/">⬅ Back</a>
+</div>
+
+</body>
+</html>
